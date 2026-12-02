@@ -2,7 +2,7 @@
 
 A responsive personal portfolio showcasing Anjalika's work as a Software Engineering undergraduate and UI/UX designer. The site includes project case studies, technical skills, education and leadership highlights, and ways to get in touch.
 
-**Live site:** [anjalika-tharushee.github.io/Anjalika-Potfolio](https://anjalika-tharushee.github.io/Anjalika-Potfolio/)
+**GitHub Pages URL (once enabled):** [anjalika-tharushee.github.io/Anjalika-Potfolio](https://anjalika-tharushee.github.io/Anjalika-Potfolio/)
 
 ## Features
 
@@ -66,4 +66,4 @@ You can also open `index.html` directly, but using a local server is recommended
 
 ## Contact
 
-Use the contact links on the [live portfolio](https://anjalika-tharushee.github.io/Anjalika-Potfolio/) to get in touch or connect via GitHub and LinkedIn.
+Use the contact links on the portfolio to get in touch or connect via GitHub and LinkedIn.
