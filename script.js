@@ -432,12 +432,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     projectCards.forEach((card) => {
+        const repository = card.getAttribute('data-repository');
         const key = card.getAttribute('data-project');
-        card.addEventListener('click', () => openProjectModal(key));
+        const openRepository = () => {
+            if (repository) {
+                window.open(repository, '_blank', 'noopener,noreferrer');
+            } else {
+                openProjectModal(key);
+            }
+        };
+        card.addEventListener('click', openRepository);
         card.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                openProjectModal(key);
+                openRepository();
             }
         });
     });
