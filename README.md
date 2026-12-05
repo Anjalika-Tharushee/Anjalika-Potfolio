@@ -46,9 +46,9 @@ You can also open `index.html` directly, but using a local server is recommended
 ├── style.css                     # Layout, responsive styles, and themes
 ├── script.js                     # Interactions and project details
 ├── aw-logo.svg                   # Site logo and favicon
-├── anjalie-wickramasinghe.jpg    # Profile and social preview image
 ├── Anjalika_Wickramasingha_CV.pdf
-├── projects/                     # Project preview images
+├── images/                        # Profile and project images
+├── projects/                      # Additional project preview images
 ├── robots.txt
 └── sitemap.xml
 ```
