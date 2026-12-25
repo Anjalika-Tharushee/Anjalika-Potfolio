@@ -1,69 +1,39 @@
-# Anjalika Wickramasingha — Portfolio
+# Anjalika Wickramasingha — Personal Portfolio
 
-A responsive personal portfolio showcasing Anjalika's work as a Software Engineering undergraduate and UI/UX designer. The site includes project case studies, technical skills, education and leadership highlights, and ways to get in touch.
-
-**GitHub Pages URL (once enabled):** [anjalika-tharushee.github.io/Anjalika-Potfolio](https://anjalika-tharushee.github.io/Anjalika-Potfolio/)
+A modern, responsive personal portfolio website built with **HTML5, CSS3, and Vanilla JavaScript** to showcase my work as a **BSc (Hons) Software Engineering** undergraduate at **CINEC Campus**, **Figma UI/UX Designer**, and **Full-Stack Developer**.
 
 ## Features
 
-- Responsive layout with dark and light themes
-- Interactive project cards, category filters, and project detail modals
-- Skills section with project filtering by skill
-- Education, milestones, and leadership experience
-- CV preview and PDF download
-- Contact form with EmailJS and an email-client fallback
-- Animated backgrounds, scroll effects, and reduced-motion support
+- **Dark & Light Theme Switcher** — Toggle between *Midnight Obsidian* (dark) and *Pearl Lavender* (light) with `localStorage` persistence.
+- **Interactive Hero Identity Card** — Switch between your portrait view and `anjalika.json` developer spec, complete with 3D tilt, live Sri Lanka time (`Asia/Colombo`), and connection status badge.
+- **Education, Achievements & Certificates** — Timeline covering academic milestones alongside a two-column **Achievements & Leadership** (AIESEC in CINEC, IEEE CINEC Student Branch) and **Certificates** (CISCO, HP LIFE, UniAthena) showcase.
+- **Interactive 3-Ring Skills Orbit & Matrix** — Hover orbiting technologies or click skill chips to filter matching projects.
+- **Filterable Projects & Case Study Modal** — 8 featured projects (`Healbot-CareLoop`, `DermoCare`, `RiceLink`, `BloodCare`, `MicroMate`, `CineMate`, `CodeGenie`, `Camping.lk`) with category tabs and a Prev/Next case study modal.
+- **CV Summary Modal & PDF Download** — View a structured CV summary with print/save-as-PDF support or open `Anjalika Wickramasingha.pdf` directly.
+- **Contact Form & Quick Actions** — Integrated EmailJS contact form with `mailto:` fallback, toast notifications, and one-click portfolio link copy.
 
-## Built with
-
-- HTML5, CSS3, and vanilla JavaScript
-- Google Fonts, Devicon, and Font Awesome
-- AOS, Vanilla Tilt, Typed.js, and EmailJS
-
-Third-party libraries and fonts are loaded from CDNs, so an internet connection is needed for those assets and services.
-
-## Run locally
-
-There is no build step or package installation required.
-
-1. Clone or download this repository.
-2. From the project folder, start a local web server:
-
-   ```bash
-   py -m http.server 8080
-   ```
-
-   If `py` is unavailable, try `python -m http.server 8080`.
-3. Open [http://localhost:8080](http://localhost:8080) in your browser.
-
-You can also open `index.html` directly, but using a local server is recommended.
-
-## Project structure
+## Project Structure
 
 ```text
-.
-├── index.html                    # Portfolio content and page structure
-├── style.css                     # Layout, responsive styles, and themes
-├── script.js                     # Interactions and project details
-├── aw-logo.svg                   # Site logo and favicon
-├── Anjalika_Wickramasingha_CV.pdf
-├── images/                        # Profile and project images
-├── projects/                      # Additional project preview images
+Anjalika-Potfolio/
+├── index.html                      # Main portfolio markup and modals
+├── style.css                       # Responsive styles, themes, and animations
+├── script.js                       # Interactions, filtering, modals, canvas FX
+├── Anjalika Wickramasingha.pdf     # Downloadable Curriculum Vitae
+├── aw-logo.svg                     # Brand monogram & favicon
+├── images/                         # Portrait, project & certificate images
+├── projects/                       # Project thumbnail previews
 ├── robots.txt
-└── sitemap.xml
+├── sitemap.xml
+└── README.md
 ```
 
-## Featured projects
+## Run Locally
 
-- **Healbot-CareLoop** — Digital mental health and wellbeing platform
-- **DermoCare** — Clinic booking and management system
-- **RiceLink** — Paddy procurement management system
-- **BloodCare** — Blood donation management system
-- **MicroMate** — Student microservice marketplace
-- **CineMate** — Movie and TV discovery app
-- **CodeGenie** — Python programming assistant
-- **Camping.lk** — Outdoor gear rental and retail concept
+This is a static site with no build step required. Open `index.html` directly in a browser, or serve the folder with Python:
 
-## Contact
+```bash
+python -m http.server 8080
+```
 
-Use the contact links on the portfolio to get in touch or connect via GitHub and LinkedIn.
+Then open `http://localhost:8080` in your browser.
