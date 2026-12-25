@@ -231,6 +231,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // 5b. Keep anchor-linked sections aligned below the fixed navigation bar.
+    const alignHashTarget = (behavior = 'auto') => {
+        if (!window.location.hash) return;
+        let targetId;
+        try {
+            targetId = decodeURIComponent(window.location.hash.slice(1));
+        } catch {
+            targetId = window.location.hash.slice(1);
+        }
+        const target = document.getElementById(targetId);
+        if (target) {
+            target.scrollIntoView({ behavior, block: 'start' });
+        }
+    };
+
+    window.addEventListener('load', () => {
+        requestAnimationFrame(() => alignHashTarget('auto'));
+    });
+    window.addEventListener('hashchange', () => alignHashTarget('smooth'));
+
     // 6. Active Nav Link Highlighting
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('#nav-menu li a[href^="#"]');
@@ -539,9 +559,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const copySubtitle = document.getElementById('copyPortfolioSubtitle');
     if (copyBtn) {
         copyBtn.addEventListener('click', async () => {
-            const url = window.location.href;
+            const activeSection = document.querySelector('#nav-menu li a.active');
+            const activeHash = activeSection
+                ? activeSection.getAttribute('href')
+                : window.location.hash;
+            const shareUrl = activeHash
+                ? `${window.location.href.split('#')[0]}${activeHash}`
+                : window.location.href;
             try {
-                await navigator.clipboard.writeText(url);
+                await navigator.clipboard.writeText(shareUrl);
                 if (copySubtitle) copySubtitle.textContent = 'Link copied to clipboard!';
                 showToast('Portfolio link copied to clipboard.');
                 setTimeout(() => {

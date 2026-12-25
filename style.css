@@ -48,6 +48,11 @@ html {
     scroll-padding-top: 90px;
 }
 
+section[id],
+[id="home"] {
+    scroll-margin-top: 90px;
+}
+
 html,
 body {
     max-width: 100%;
