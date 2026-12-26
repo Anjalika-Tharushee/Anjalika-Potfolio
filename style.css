@@ -2275,8 +2275,10 @@ button {
 }
 
 .toast {
+    pointer-events: auto;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
     padding: 12px 20px;
     border-radius: 14px;
@@ -2288,6 +2290,72 @@ button {
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(12px);
     animation: toastIn 0.25s ease;
+}
+
+.toast-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 4px;
+}
+
+.toast-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: rgba(196, 181, 253, 0.16);
+    border: 1px solid rgba(196, 181, 253, 0.35);
+    color: var(--accent-lavender);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.toast-action-btn:hover {
+    background: rgba(45, 212, 191, 0.2);
+    border-color: var(--accent-mint);
+    color: #fff;
+}
+
+.form-feedback {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    background: rgba(45, 212, 191, 0.12);
+    border: 1px solid rgba(45, 212, 191, 0.4);
+    color: #99f6e4;
+}
+
+.form-feedback[hidden] {
+    display: none;
+}
+
+.form-feedback.error {
+    background: rgba(248, 113, 113, 0.12);
+    border-color: rgba(248, 113, 113, 0.42);
+    color: #fecaca;
+}
+
+[data-theme="light"] .form-feedback {
+    background: rgba(13, 148, 136, 0.1);
+    color: #0f766e;
+}
+
+[data-theme="light"] .form-feedback.error {
+    background: rgba(239, 68, 68, 0.1);
+    color: #b91c1c;
+}
+
+[data-theme="light"] .toast-action-btn {
+    background: rgba(124, 58, 237, 0.12);
+    color: #4c1d95;
 }
 
 .toast.error {

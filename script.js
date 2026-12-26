@@ -106,7 +106,7 @@ const PROJECT_DETAILS = {
     }
 };
 
-function showToast(message, isError = false) {
+function showToast(message, isError = false, actions = []) {
     const container = document.getElementById('toastContainer');
     if (!container) return;
 
@@ -114,14 +114,40 @@ function showToast(message, isError = false) {
     toast.className = `toast${isError ? ' error' : ''}`;
     toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check'}" style="color: ${isError ? '#f87171' : '#2dd4bf'};"></i><span></span>`;
     toast.querySelector('span').textContent = message;
+
+    if (actions.length) {
+        const actionsWrap = document.createElement('div');
+        actionsWrap.className = 'toast-actions';
+        actions.forEach(({ label, href, onClick }) => {
+            if (href) {
+                const link = document.createElement('a');
+                link.className = 'toast-action-btn';
+                link.href = href;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = label;
+                actionsWrap.appendChild(link);
+            } else if (onClick) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'toast-action-btn';
+                btn.textContent = label;
+                btn.addEventListener('click', onClick);
+                actionsWrap.appendChild(btn);
+            }
+        });
+        toast.appendChild(actionsWrap);
+    }
+
     container.appendChild(toast);
 
+    const duration = actions.length ? 6500 : 3600;
     setTimeout(() => {
         toast.style.opacity = '0';
         toast.style.transform = 'translateY(10px)';
         toast.style.transition = 'all 0.25s ease';
         setTimeout(() => toast.remove(), 260);
-    }, 3600);
+    }, duration);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -579,16 +605,66 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 12. EmailJS Contact Form with Mailto Fallback & Toast Feedback
-    if (window.emailjs) {
-        emailjs.init('zEDA7fLYScvC8_Nnt');
-    }
+    // 11b. Cross-Device Mail Links (Opens visitor's compose window with To: pre-filled)
+    const CONTACT_EMAIL = 'anjuwickramasinghe71@gmail.com';
+    const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.matchMedia('(pointer: coarse)').matches;
 
+    document.querySelectorAll('a[href^="mailto:"]').forEach((mailLink) => {
+        mailLink.addEventListener('click', (event) => {
+            const mailtoUrl = mailLink.getAttribute('href') || `mailto:${CONTACT_EMAIL}?subject=Portfolio%20Inquiry`;
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${encodeURIComponent('Portfolio Inquiry')}`;
+
+            if (!isMobileDevice) {
+                event.preventDefault();
+                window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+                showToast(`Compose opened with To: ${CONTACT_EMAIL}`, false, [
+                    { label: 'Default Mail App', href: mailtoUrl },
+                    {
+                        label: 'Copy Email',
+                        onClick: async () => {
+                            try {
+                                await navigator.clipboard.writeText(CONTACT_EMAIL);
+                                showToast('Email address copied to clipboard.');
+                            } catch {
+                                showToast(CONTACT_EMAIL);
+                            }
+                        }
+                    }
+                ]);
+            } else {
+                showToast(`Opening mail app (To: ${CONTACT_EMAIL})`, false, [
+                    { label: 'Open Gmail Web', href: gmailUrl },
+                    {
+                        label: 'Copy Email',
+                        onClick: async () => {
+                            try {
+                                await navigator.clipboard.writeText(CONTACT_EMAIL);
+                                showToast('Email address copied to clipboard.');
+                            } catch {
+                                showToast(CONTACT_EMAIL);
+                            }
+                        }
+                    }
+                ]);
+            }
+        });
+    });
+
+    // 12. Get In Touch Form — FormSubmit Direct Delivery + Mailto Fallback + Visible Feedback
     const contactForm = document.getElementById('contact-form');
     const sendBtn = document.getElementById('send-btn');
+    const formFeedback = document.getElementById('formFeedback');
+
+    function setFormFeedback(text, isError = false) {
+        if (!formFeedback) return;
+        formFeedback.hidden = false;
+        formFeedback.className = `form-feedback${isError ? ' error' : ''}`;
+        formFeedback.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span></span>`;
+        formFeedback.querySelector('span').textContent = text;
+    }
 
     if (contactForm && sendBtn) {
-        contactForm.addEventListener('submit', function (event) {
+        contactForm.addEventListener('submit', async function (event) {
             event.preventDefault();
 
             const name = contactForm.user_name.value.trim();
@@ -596,36 +672,54 @@ document.addEventListener('DOMContentLoaded', () => {
             const message = contactForm.message.value.trim();
 
             if (!name || !email || !message) {
+                setFormFeedback('Please enter your name, email address, and message.', true);
                 showToast('Please enter your name, email, and message.', true);
-                return;
-            }
-
-            if (!window.emailjs) {
-                const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-                const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-                window.location.href = `mailto:anjuwickramasinghe71@gmail.com?subject=${subject}&body=${body}`;
                 return;
             }
 
             sendBtn.innerHTML = '<span>Sending...</span> <i class="fa-solid fa-spinner fa-spin"></i>';
             sendBtn.disabled = true;
 
-            emailjs.sendForm('service_mrtx1k4', 'template_7e6ruba', this)
-                .then(() => {
-                    showToast('Thank you! Your message has been sent.');
-                    contactForm.reset();
-                })
-                .catch((error) => {
-                    console.error('EmailJS Error:', error);
-                    showToast('Could not reach EmailJS — opening your email client instead.', true);
-                    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-                    const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-                    window.location.href = `mailto:anjuwickramasinghe71@gmail.com?subject=${subject}&body=${body}`;
-                })
-                .finally(() => {
-                    sendBtn.innerHTML = '<span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>';
-                    sendBtn.disabled = false;
+            try {
+                const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        message,
+                        _subject: `Portfolio Message from ${name}`,
+                        _template: 'table'
+                    })
                 });
+
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || result.success === 'false' || result.success === false) {
+                    throw new Error(result.message || 'FormSubmit delivery failed');
+                }
+
+                setFormFeedback(`Thank you, ${name}! Your message has been sent to ${CONTACT_EMAIL}. I will reply soon.`);
+                showToast('Message sent successfully! Thank you for reaching out.');
+                contactForm.reset();
+            } catch (error) {
+                console.warn('Direct form delivery fallback:', error);
+                const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+                const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+                const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+                const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${subject}&body=${body}`;
+
+                setFormFeedback('Direct delivery is unavailable right now — opening your mail app, or use "Open Gmail" below.', true);
+                showToast('Opening your mail app to send the message.', false, [
+                    { label: 'Open Gmail', href: gmailUrl }
+                ]);
+                window.location.href = mailtoUrl;
+            } finally {
+                sendBtn.innerHTML = '<span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>';
+                sendBtn.disabled = false;
+            }
         });
     }
 
